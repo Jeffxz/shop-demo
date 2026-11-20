@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "dev:coverage": "COVERAGE=1 next dev",
+    "build:coverage": "COVERAGE=1 next build",
+    "start:coverage": "COVERAGE=1 next start",
+    "coverage:reset": "curl -fsS -X DELETE ${COVERAGE_URL:-http://localhost:3000}/api/coverage && echo coverage reset",
+    "coverage:report": "node coverage-tools/report.mjs"
   },
   "dependencies": {
     "next": "16.4.2",
@@ -15,11 +20,15 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",
+    "@types/istanbul-lib-coverage": "^2.0.6",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.2",
+    "istanbul-lib-coverage": "^3.2.2",
+    "istanbul-lib-instrument": "^6.0.3",
+    "nyc": "^18.0.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

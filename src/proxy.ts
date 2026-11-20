@@ -18,5 +18,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/|favicon.ico).*)"],
+  // api/coverage is the E2E coverage collector; it must work without a session.
+  matcher: ["/((?!_next/|favicon.ico|api/coverage).*)"],
 };
