@@ -38,3 +38,19 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ## E2E code coverage
 
 Run `npm run dev:coverage`, drive the UI tests in the browser, then `npm run coverage:report`. Details: [coverage-tools/README.md](coverage-tools/README.md).
+
+## Playwright E2E tests
+
+Tests live in `e2e/`. Install the Chromium browser once and run the suite:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+By default, Playwright starts its own development server on port 3107. If a
+development server is already running for this project, use it instead:
+
+```bash
+PLAYWRIGHT_BASE_URL=http://localhost:3001 npm run test:e2e
+```

@@ -1,0 +1,8 @@
+{
+	"mcpServers": {
+		"wysebee": {
+			"type": "http",
+			"url": "https://app.wysebee.com/assistant/mcp"
+		}
+	}
+}

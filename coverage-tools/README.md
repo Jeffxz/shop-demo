@@ -8,7 +8,7 @@ server actions, the proxy and client components, all mapped to `src/` lines.
 
 ```bash
 npm run dev:coverage        # app on http://localhost:3000, instrumented
-npm run coverage:reset      # optional: start from zero
+npm run coverage:reset      # optional: start from zero (see caveat below)
 # ...run the UI tests in the browser...
 npm run coverage:report     # text table + coverage/e2e/index.html
 ```
@@ -16,6 +16,11 @@ npm run coverage:report     # text table + coverage/e2e/index.html
 `dev:coverage` is the most accurate mode. `build:coverage` + `start:coverage`
 also works, but pages that are fully prerendered at build time run no server
 code per request, so their server lines only count during the build.
+
+**Reset caveat:** `coverage:reset` zeroes server counters in place, so module
+top-level code that already ran (constants, imports, module setup) is reported
+as uncovered afterwards. For accurate numbers, restart `dev:coverage` before a
+run instead of resetting a warm server.
 
 Use another port or host with `COVERAGE_URL=http://localhost:4000 npm run coverage:report`.
 
