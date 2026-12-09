@@ -48,9 +48,28 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
+`e2e/pages/catalog-page.ts` provides the catalog page object for navigating
+category cards and opening products from catalog listings.
+
 By default, Playwright starts its own development server on port 3107. If a
 development server is already running for this project, use it instead:
 
 ```bash
 PLAYWRIGHT_BASE_URL=http://localhost:3001 npm run test:e2e
+```
+
+## Cypress E2E tests
+
+Specs live in `cypress/e2e/` (`*.cy.ts`), with custom commands such as
+`cy.signIn()` in `cypress/support/e2e.ts`.
+
+```bash
+npm run test:cypress   # starts a dev server on port 3108, runs headless, stops it
+npm run cypress:open   # interactive runner (needs a running dev server)
+```
+
+To run against an already running server, set `CYPRESS_BASE_URL`:
+
+```bash
+CYPRESS_BASE_URL=http://localhost:3000 npm run cypress:run
 ```

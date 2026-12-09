@@ -1,20 +1,23 @@
 import { expect, test } from "@playwright/test";
+import { CatalogPage } from "./pages/catalog-page";
 
-for (const { category, categoryLink, product, price } of [
-  { category: "electronics", categoryLink: /Electronics Gadgets and gear/, product: "Mechanical Keyboard", price: "$89.00" },
-  { category: "clothing", categoryLink: /Clothing Everyday apparel/, product: "Denim Jacket", price: "$79.00" },
+for (const { category, categoryName, product, price } of [
+  { category: "electronics", categoryName: "Electronics", product: "Mechanical Keyboard", price: "$89.00" },
+  { category: "clothing", categoryName: "Clothing", product: "Denim Jacket", price: "$79.00" },
 ]) {
   test(`purchases ${product} from ${category} through the cart`, async ({ page }) => {
+    const catalog = new CatalogPage(page);
+
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Sign in to Demo Shop" })).toBeVisible();
     await page.getByLabel("Email").fill("demo@example.com");
     await page.getByLabel("Password").fill("demo");
     await page.getByRole("button", { name: "Sign in" }).click();
 
-    await expect(page.getByRole("heading", { name: "Welcome to Demo Shop" })).toBeVisible();
-    await page.getByRole("link", { name: categoryLink }).click();
+    await expect(catalog.welcomeHeading).toBeVisible();
+    await catalog.openCategory(categoryName);
     await expect(page).toHaveURL(new RegExp(`/category/${category}$`));
-    await page.getByRole("link", { name: new RegExp(product) }).click();
+    await catalog.openProduct(product);
     await expect(page.getByRole("heading", { name: product })).toBeVisible();
     await page.getByRole("button", { name: "Add to cart" }).click();
     await expect(page.getByText(`Added 1 × ${product} to cart.`)).toBeVisible();

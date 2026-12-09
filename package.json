@@ -8,6 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "test:e2e": "playwright test",
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run",
+    "test:cypress": "start-server-and-test 'next dev --hostname 127.0.0.1 --port 3108' http://127.0.0.1:3108/login cypress:run",
     "dev:coverage": "COVERAGE=1 next dev",
     "build:coverage": "COVERAGE=1 next build",
     "start:coverage": "COVERAGE=1 next start",
@@ -26,11 +29,13 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "cypress": "^16.5.1",
     "eslint": "^9",
     "eslint-config-next": "16.5.1",
     "istanbul-lib-coverage": "^3.2.2",
     "istanbul-lib-instrument": "^6.0.3",
     "nyc": "^18.0.0",
+    "start-server-and-test": "^3.0.13",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
